@@ -1,0 +1,19 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": ["config:recommended"],
+    "baseBranchPatterns": ["develop"],
+    "timezone": "Europe/Paris",
+    "schedule": ["before 6am on monday"],
+    "minimumReleaseAge": "3 days",
+    "prConcurrentLimit": 3,
+    "rangeStrategy": "update-lockfile",
+    "packageRules": [
+        {
+            "description": "Symfony : montées mineures et majeures sur validation",
+            "matchManagers": ["composer"],
+            "matchPackageNames": ["symfony/**"],
+            "matchUpdateTypes": ["minor", "major"],
+            "dependencyDashboardApproval": true
+        }
+    ]
+}
